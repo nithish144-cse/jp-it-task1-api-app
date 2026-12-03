@@ -4,8 +4,9 @@ A responsive web application that fetches live country data from the
 [REST Countries API](https://restcountries.com) and displays it as clean,
 searchable country cards.
 
-**Live Demo:** _To be added after deployment on GitHub Pages_
-(e.g. `https://<github-username>.github.io/jp-it-task1-api-app/`)
+## Live Demo
+
+[https://nithish144-cse.github.io/jp-it-task1-api-app/](https://nithish144-cse.github.io/jp-it-task1-api-app/)
 
 ## Overview
 
