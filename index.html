@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>World Explorer — Countries API App</title>
+  <meta name="description" content="A responsive web app that fetches country data from the REST Countries API. Search by name and filter by region." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🌍</span>
+        <div>
+          <h1>World Explorer</h1>
+          <p class="tagline">Explore countries using the REST Countries API</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Controls: search + region filter -->
+    <section class="controls" aria-label="Search and filter controls">
+      <div class="search-box">
+        <label class="visually-hidden" for="searchInput">Search by country name</label>
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search by country name… (e.g. India)"
+          autocomplete="off"
+        />
+      </div>
+      <div class="filter-box">
+        <label class="visually-hidden" for="regionSelect">Filter by region</label>
+        <select id="regionSelect">
+          <option value="">All Regions</option>
+          <option value="Africa">Africa</option>
+          <option value="Americas">Americas</option>
+          <option value="Asia">Asia</option>
+          <option value="Europe">Europe</option>
+          <option value="Oceania">Oceania</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Result count -->
+    <p id="resultCount" class="result-count" role="status" aria-live="polite"></p>
+
+    <!-- Loading state -->
+    <div id="loadingState" class="state-box">
+      <div class="spinner" role="status" aria-label="Loading countries"></div>
+      <p>Loading countries…</p>
+    </div>
+
+    <!-- Error state -->
+    <div id="errorState" class="state-box hidden">
+      <p class="error-icon" aria-hidden="true">⚠️</p>
+      <h2>Something went wrong</h2>
+      <p id="errorMessage">We could not load the country data. Please check your internet connection and try again.</p>
+      <button id="retryButton" class="btn" type="button">Retry</button>
+    </div>
+
+    <!-- Empty state (no matches for search/filter) -->
+    <div id="emptyState" class="state-box hidden">
+      <p class="empty-icon" aria-hidden="true">🔍</p>
+      <h2>No countries found</h2>
+      <p>Try a different search term or choose another region.</p>
+    </div>
+
+    <!-- Country cards grid -->
+    <section id="countriesGrid" class="grid hidden" aria-label="Country results"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Built by <strong>Nithish V</strong> · Data from <a href="https://restcountries.com" target="_blank" rel="noopener">REST Countries API</a></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
